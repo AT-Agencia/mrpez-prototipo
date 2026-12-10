@@ -1,0 +1,41 @@
+# Publica el prototipo y la presentación (carpeta sitio/) en Cloudflare Pages en cada push a main.
+# Secretos del repositorio: CLOUDFLARE_API_TOKEN (permiso «Cloudflare Pages: Edit») y CLOUDFLARE_ACCOUNT_ID.
+name: Publicar en Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+env:
+  PROYECTO: mrpez-prototipo
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Si el proyecto ya existe, Cloudflare responde «already exists» (código 8000002) y se sigue igual;
+      # cualquier otro problema (token o cuenta) hace fallar el paso de publicación.
+      - name: Crear el proyecto si aún no existe
+        continue-on-error: true
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.PROYECTO }} --production-branch main
+
+      - name: Publicar sitio/
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy sitio --project-name=${{ env.PROYECTO }} --branch=main --commit-dirty=true
