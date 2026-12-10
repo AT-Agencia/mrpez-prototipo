@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR. PEZ | Segunda propuesta</title>
+<link rel="icon" href="../prototipo/assets/marca/isotipo-favicon.png">
+<link rel="stylesheet" href="../prototipo/vendor/montserrat@5.3.1/montserrat.css">
+<style>
+/* Presentación del prototipo v2. Tokens «Agua clara» de prototipo-v2/estilos/tokens.css. */
+:root{
+ color-scheme:light;
+ --profundo:#06283d;--laguna:#0b7a8f;--laguna-700:#07535f;--laguna-50:#eaf6f7;--agua:#d9f2f1;--coral:#ff6a3d;--sol:#ffc857;
+ --papel:#fff;--lienzo:#f5f8f9;--tenue:#eef2f4;--secundario:#4d626c;--divisoria:#d5dee3;--control:#7a8e98;
+ --aviso-fondo:#fff4db;--aviso-texto:#7a4e00;--exito-texto:#1c6b45;
+ --titulos:'Montserrat Variable','Avenir Next','Segoe UI Variable Display','Helvetica Neue',system-ui,sans-serif;
+ --texto:system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--profundo);color:var(--profundo);font:16px/1.45 var(--texto);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border:1px solid var(--control);border-radius:8px;background:var(--lienzo);color:var(--profundo);min-height:44px;padding:5px 12px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--laguna);outline-offset:2px;box-shadow:0 0 0 6px white}
+[hidden]{display:none!important}
+#desk{display:flex;height:calc(100dvh - 64px);align-items:stretch}
+#stage{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:pan-y}
+
+/* ── Diapositiva: lienzo fijo de 1280 × 720 escalado ───────────────── */
+section{display:none;width:1280px;height:720px;background:var(--lienzo);padding:56px 72px 70px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;font-size:24px}
+section.active{display:block}
+h1,h2,h3{font-family:var(--titulos);line-height:1.08;margin:0;letter-spacing:-.02em;font-weight:700}
+section h1{font-size:68px;max-width:980px}
+section h2{font-size:44px;max-width:1080px}
+.antetitulo{font:600 17px/1.2 var(--titulos);letter-spacing:.08em;text-transform:uppercase;color:var(--laguna);margin:0 0 14px}
+.bajada{color:var(--secundario);margin:14px 0 26px;font-size:24px;max-width:1040px}
+section ul{list-style:none;padding:0;margin:0}
+section li{position:relative;padding-left:26px;margin:0 0 14px}
+section li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:3px;border-radius:2px;background:var(--laguna)}
+section footer{position:absolute;bottom:22px;left:72px;right:72px;padding-top:10px;font-size:15px;display:flex;justify-content:space-between;color:var(--secundario);border-top:1px solid var(--divisoria)}
+/* Línea de agua: el único recurso llamativo, como en la aplicación. */
+section::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:var(--nivel,0%);background:var(--laguna)}
+
+/* Portada y cierre */
+.oscura{background:var(--profundo);color:var(--papel)}
+.oscura .antetitulo{color:var(--agua)}
+.oscura .bajada{color:#c9dce2}
+.oscura footer{color:#a9c1c9;border-color:#1d4459}
+.oscura::after{background:var(--coral)}
+.portada img{width:96px;height:96px;border-radius:50%;margin-bottom:40px;background:var(--papel)}
+.portada h1{font-size:74px;max-width:1000px}
+.portada .bajada{font-size:28px;max-width:900px}
+.sello{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:18px;border:1px solid #2d5a70;border-radius:999px;padding:8px 16px;color:#d5e6eb}
+.sello::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sol)}
+
+/* Pantalla: texto a la izquierda, captura a la derecha */
+.pantalla{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start;margin-top:22px}
+.pantalla ul{font-size:22px}
+.pantalla h2{font-size:40px}
+figure{margin:0}
+.captura{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--divisoria);border-radius:12px;background:var(--papel);box-shadow:0 1px 2px rgb(6 40 61 / .06)}
+figcaption{font-size:15px;color:var(--secundario);margin-top:8px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dos .captura{aspect-ratio:16/11}
+.con-telefono{display:grid;grid-template-columns:1fr 236px;gap:20px;align-items:start}
+.telefono{display:block;width:236px;height:478px;object-fit:cover;object-position:top;border:8px solid var(--profundo);border-radius:30px;background:var(--papel)}
+.telefonos{display:flex;gap:26px;justify-content:center}
+.demo{display:inline-flex;gap:8px;align-items:center;margin-top:18px;font-size:16px;font-weight:600;color:var(--laguna-700);background:var(--laguna-50);border:1px solid #a9d8de;border-radius:999px;padding:6px 14px}
+.demo::before{content:"▶";font-size:11px}
+
+/* Tarjetas y listas numeradas */
+.rejilla{display:grid;gap:18px}
+.r2{grid-template-columns:repeat(2,1fr)}.r3{grid-template-columns:repeat(3,1fr)}.r4{grid-template-columns:repeat(4,1fr)}
+.tarjeta{background:var(--papel);border:1px solid var(--divisoria);border-radius:12px;padding:20px 22px;font-size:19px;color:var(--secundario)}
+.tarjeta h3{font-size:23px;color:var(--profundo);margin-bottom:8px}
+.tarjeta .num{display:block;font:700 15px var(--titulos);color:var(--laguna);margin-bottom:10px;letter-spacing:.06em}
+.tarjeta.resalte{border-top:4px solid var(--laguna)}
+.cifras{display:flex;gap:44px;margin-top:26px;padding-top:20px;border-top:1px solid var(--divisoria)}
+.cifras div{font-size:16px;color:var(--secundario)}
+.cifras strong{display:block;font:700 34px/1.1 var(--titulos);color:var(--profundo)}
+.contraste{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.contraste>div{border-radius:14px;padding:26px 28px;font-size:22px}
+.contraste h3{font-size:24px;margin-bottom:16px}
+.antes{background:var(--tenue);color:var(--secundario)}
+.antes li::before{background:var(--control)}
+.ahora{background:var(--papel);border:1px solid var(--divisoria);border-top:4px solid var(--laguna)}
+.secciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.secciones span{font:600 17px var(--titulos);background:var(--papel);border:1px solid var(--divisoria);border-radius:999px;padding:7px 15px}
+
+/* Tabla de cambios */
+table{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:16px;background:var(--papel);border-radius:12px;overflow:hidden}
+th{font:700 14px var(--titulos);text-transform:uppercase;letter-spacing:.06em;color:var(--secundario);text-align:left;padding:10px 14px;background:var(--tenue)}
+td{padding:7px 14px;border-top:1px solid var(--divisoria);vertical-align:top;line-height:1.3}
+td:first-child{color:var(--secundario);width:27%}td:nth-child(2){width:31%}td:last-child{font-weight:600}
+
+/* Preguntas al cliente */
+.preguntas{counter-reset:p;display:grid;gap:10px;margin-top:18px}
+.preguntas div{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;background:var(--papel);border:1px solid var(--divisoria);border-radius:12px;padding:12px 18px;font-size:20px}
+.preguntas div::before{content:counter(p);font:700 26px/1 var(--titulos);color:var(--papel);background:var(--laguna);border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.preguntas strong{display:block;font-family:var(--titulos);font-size:21px;margin-bottom:2px}
+.preguntas span{color:var(--secundario);font-size:18px}
+
+/* ── Interfaz de la presentación ──────────────────────────────────── */
+.notas{display:none}
+#side{width:min(38vw,560px);overflow:auto;background:var(--papel);padding:20px}
+.guia h3{font:700 18px var(--titulos);margin:22px 0 8px;color:var(--laguna-700)}
+.guia h3:first-child{margin-top:4px}
+.guia p,.guia ol{margin:6px 0}.guia ol{padding-left:1.5em}.guia li{margin:6px 0}
+.guia .pregunta{margin-top:10px}.guia .pregunta b{display:block}
+nav{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px;color:white;min-height:60px;flex-wrap:wrap}
+progress{width:100%;height:4px;display:block;accent-color:var(--coral);border:0}
+dialog{color:var(--profundo);border:0;border-radius:12px;background:var(--lienzo);width:min(620px,95vw);max-height:85dvh;padding:24px}
+dialog::backdrop{background:#06283dcc}dialog h2{margin-bottom:14px;font-family:var(--titulos)}
+#contents{display:grid;gap:5px}#contents button{text-align:left}
+#console{padding:14px;background:var(--agua);height:calc(100dvh - 64px);overflow:auto}
+#previews{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start}
+.preview{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--profundo)}.preview section{display:block}
+#console header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:17px}
+#console .guia{max-width:920px;background:var(--lienzo);padding:4px 20px 20px;margin-top:12px;font-size:17px}
+#ritmo.atrasado{color:var(--peligro,#903426)}
+@media(max-width:720px){#desk{height:calc(100dvh - 112px);flex-direction:column}#side{width:100%;max-height:45%;padding:10px}nav{max-width:100%;font-size:14px}#console{height:calc(100dvh - 112px)}#previews{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ body,#desk,#stage{background:white;display:block;height:auto;overflow:visible}
+ #desk[hidden]{display:block!important}nav,progress,#side,#console,dialog{display:none!important}
+ section,section.active{position:relative;display:block;transform:none;inset:auto;width:auto;height:auto;min-height:0;overflow:visible;padding:4mm 5mm;break-after:page;font-size:11pt;background:white;color:var(--profundo)}
+ section:last-child{break-after:auto}section::after{display:none}
+ .oscura .antetitulo,.oscura .bajada,.oscura footer,.sello{color:var(--secundario)}
+ section h1,.portada h1{font-size:22pt}section h2,.pantalla h2{font-size:18pt}.bajada,.portada .bajada{font-size:11pt;margin:2mm 0}
+ .portada img{width:16mm;height:16mm;margin:0}.sello{margin-top:2mm;font-size:9pt}
+ .pantalla{grid-template-columns:1fr 1fr;gap:5mm;margin-top:2mm}.pantalla ul,section li{font-size:10pt;margin:1mm 0}
+ .captura{width:100%;max-height:60mm}.telefono{width:22mm;height:45mm;border-width:2px;border-radius:6px}.con-telefono{grid-template-columns:1fr 24mm}
+ .tarjeta,.contraste>div,.preguntas div{font-size:9.5pt;padding:2mm 3mm}.tarjeta h3,.contraste h3{font-size:11pt}.rejilla,.contraste,.preguntas{gap:2mm;margin-top:2mm}
+ .cifras{margin-top:2mm;padding-top:2mm}.cifras strong{font-size:14pt}.cifras div{font-size:9pt}
+ table{font-size:8.5pt}th{font-size:7.5pt;padding:1mm 2mm}td{padding:1mm 2mm}.preguntas strong{font-size:10pt}.preguntas span{font-size:9pt}.preguntas div::before{width:7mm;height:7mm;font-size:11pt}.preguntas div{grid-template-columns:9mm 1fr}
+ .secciones span{font-size:9pt;padding:1mm 2mm}.demo{font-size:8pt;margin-top:1mm}
+ section footer{position:static;font-size:8pt;margin:2mm 0}
+ .notas{display:block;border-top:1px solid var(--divisoria);font-size:9.5pt;line-height:1.3;margin-top:2mm}.notas h3{font-size:10.5pt;margin:2mm 0 1mm}.notas p,.notas ol{margin:0}
+}
+</style>
+</head>
+<body>
+<main id="desk"><div id="stage" aria-label="Diapositiva actual">
+
+<!-- 1 ─────────────────────────────────────────────────────────────── -->
+<section class="oscura portada" data-time="1">
+<img src="../prototipo/assets/marca/isotipo-favicon.png" alt="Isotipo de MR. PEZ">
+<p class="antetitulo">Segunda propuesta · diciembre de 2026</p>
+<h1>Menos trabajo a mano, más clientes que vuelven</h1>
+<p class="bajada">Prototipo de la aplicación de clientes, conversaciones y mantenimientos de MR. PEZ.</p>
+<span class="sello">Propuesta del equipo para revisar juntos · datos ficticios · ningún mensaje sale a clientes reales</span>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Gracias por darnos otra oportunidad. La primera versión no les convenció, y lo entendemos: no se sentía como una aplicación real y en varios puntos se alejaba de lo que necesitan. Hoy les traemos una propuesta hecha desde cero. No vamos a pedirles que aprueben nada en esta reunión. Queremos que la usen con nosotros y nos digan con franqueza qué les sirve y qué no.</p>
+<p>La reunión tiene tres partes: en qué cambiamos el enfoque, un recorrido por un lunes cualquiera en la tienda y lo que necesitamos de ustedes para seguir.</p>
+<h3>Antes de empezar</h3>
+<ol><li>La demo debe estar abierta en otra pestaña, en la pantalla de ingreso y con el reloj a las 8:30 a. m. (ver el README).</li><li>Deja el teléfono silenciado y cierra las notificaciones del computador.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Cuánto dura?</b>Unos 50 minutos de recorrido y el resto de la hora para conversar.</p>
+</aside>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────────────────────── -->
+<section data-time="1.5">
+<p class="antetitulo">Qué cambió</p>
+<h2>Esta vez empezamos por lo que el negocio necesita</h2>
+<div class="contraste">
+<div class="antes"><h3>La primera versión</h3><ul>
+<li>Seguía cada petición al pie de la letra</li>
+<li>Mostraba casos de prueba y decisiones pendientes en pantalla</li>
+<li>Repetía el trabajo manual de hoy en lugar de quitarlo</li>
+<li>Trataba WhatsApp como un chat sin reglas</li></ul></div>
+<div class="ahora"><h3>Esta versión</h3><ul>
+<li>Parte de lo que la tienda necesita conseguir</li>
+<li>Se usa como una aplicación: cada persona entra a su trabajo</li>
+<li>Hace sola lo repetitivo y avisa cuando algo falla</li>
+<li>Respeta las reglas reales de WhatsApp y de la ley</li></ul></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Nuestro error fue tomar cada petición como una especificación. Si nos pedían subir tres archivos de Excel dos veces al día, construíamos una pantalla para subir archivos. Esta vez preguntamos para qué sirve cada petición y buscamos la mejor manera de conseguirlo con la tecnología disponible. Por eso algunas cosas funcionan distinto a como las pidieron, y les vamos a explicar por qué en cada caso.</p>
+<p>La segunda diferencia es que esto se usa como una aplicación de verdad: no hay casos numerados, decisiones pendientes ni botones para elegir interpretaciones. Lo que todavía no está decidido tiene un valor razonable que se puede cambiar en Ajustes.</p>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Qué de lo que pedimos quedó fuera?</b>Nada quedó fuera sin explicación. Algunas cosas cambiaron de forma; las vemos juntas en la diapositiva de cambios.</p>
+<p class="pregunta"><b>¿Ya se puede usar con clientes reales?</b>Todavía no. Es un prototipo: las conexiones son simuladas y nada sale de este computador.</p>
+</aside>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────────────────────── -->
+<section data-time="2">
+<p class="antetitulo">El objetivo</p>
+<h2>Lo que la aplicación tiene que conseguir</h2>
+<div class="rejilla r3" style="margin-top:24px">
+<div class="tarjeta"><span class="num">01</span><h3>Liberar tiempo del equipo</h3>Sin cruzar informes ni enviar los mensajes a mano.</div>
+<div class="tarjeta"><span class="num">02</span><h3>Que el cliente vuelva a comprar</h3>Alimento, acondicionadores y filtros cuando le hacen falta.</div>
+<div class="tarjeta"><span class="num">03</span><h3>Vender el mantenimiento</h3>Que el cliente reserve, no solo que reciba una llamada.</div>
+<div class="tarjeta"><span class="num">04</span><h3>Continuidad entre turnos</h3>Quien llega sabe qué quedó pendiente y por qué.</div>
+<div class="tarjeta"><span class="num">05</span><h3>Saber si el seguimiento vende</h3>Ventas asociadas a cada mensaje, oferta y bono.</div>
+<div class="tarjeta"><span class="num">06</span><h3>Proteger al técnico</h3>Direcciones verificadas y visitas confirmadas.</div>
+</div>
+<div class="cifras">
+<div><strong>≈ 310</strong>facturas al mes</div>
+<div><strong>10 a 20</strong>kits nuevos al mes</div>
+<div><strong>≈ 100</strong>cumpleaños al mes</div>
+<div><strong>79</strong>tarjetas de mantenimiento en «nunca respondió»</div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Estos son los seis resultados que esperamos de la aplicación, en orden de importancia según lo que entendimos de ustedes. Corríjannos si el orden no es el suyo.</p>
+<p>Las cifras de abajo salen de los informes y tableros que nos compartieron; son aproximadas. Nos dicen dos cosas. Primero, que es un volumen de comercio pequeño: no hace falta una plataforma costosa. Segundo, que el problema del mantenimiento no es llevar la agenda: hay muchas personas que nunca respondieron y muy pocas visitas agendadas. Por eso la propuesta se concentra en conseguir la reserva.</p>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿De dónde salen las cifras?</b>De las exportaciones de ventas, terceros y cumpleaños, y de los tableros de Trello que nos compartieron. Son agregados; no identifican a nadie.</p>
+<p class="pregunta"><b>¿Por qué el técnico aparece como objetivo?</b>Porque enviar a alguien a una dirección sin verificar es un riesgo. La reserva por enlace personal y la verificación de la dirección lo reducen.</p>
+</aside>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────────────────────── -->
+<section data-time="1">
+<p class="antetitulo">El producto</p>
+<h2>Una aplicación, cuatro puestos de trabajo</h2>
+<div class="rejilla r4" style="margin-top:26px">
+<div class="tarjeta resalte"><h3>Administración</h3>Cifras del negocio, ofertas por aprobar, conexiones y ajustes.</div>
+<div class="tarjeta resalte"><h3>Atención y ventas</h3>Conversaciones, clientes, ventas de mostrador y bonos.</div>
+<div class="tarjeta resalte"><h3>Coordinación de mantenimiento</h3>Agenda, solicitudes y disponibilidad de los técnicos.</div>
+<div class="tarjeta resalte"><h3>Técnico</h3>Su ruta del día y el reporte de cada visita, desde el teléfono.</div>
+</div>
+<div class="secciones"><span>Hoy</span><span>Conversaciones</span><span>Clientes</span><span>Servicios</span><span>Seguimientos</span><span>Ofertas</span><span>Resultados</span><span>Conexiones</span><span>Ajustes</span></div>
+<p class="bajada">Y para el cliente: reservar su visita con un enlace personal, ver el reporte del técnico, usar su bono y elegir qué mensajes recibe.</p>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Cada persona entra con su rol y ve la aplicación organizada para su trabajo. La administración ve cifras y aprobaciones; atención ve conversaciones y clientes; coordinación ve la agenda; el técnico ve su día en el teléfono. Las secciones usan las palabras de la tienda.</p>
+<p>El cliente no necesita instalar nada: recibe enlaces por WhatsApp para reservar, ver su reporte, usar su bono o dejar de recibir promociones.</p>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Cuántos usuarios puede tener?</b>Los que necesite la tienda. En la demo hay seis personas ficticias con los cuatro roles.</p>
+<p class="pregunta"><b>¿Se puede usar desde el celular?</b>Sí. Todas las secciones se adaptan al teléfono, y la del técnico está pensada primero para el teléfono.</p>
+</aside>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────────────────────── -->
+<section data-time="1">
+<p class="antetitulo">Cómo la vamos a recorrer</p>
+<div class="pantalla">
+<div><h2>Un lunes cualquiera en la tienda</h2>
+<ul style="margin-top:22px">
+<li>Lunes 7 de diciembre, 8:30 a. m.</li>
+<li>Diecisiete meses de historia ficticia, al tamaño real de la tienda</li>
+<li>Un reloj que podemos adelantar para ver lo que pasa solo</li>
+<li>Un teléfono simulado para ver lo que recibe el cliente</li>
+</ul></div>
+<figure><img class="captura" src="capturas/ingreso.png" alt="Pantalla de ingreso con las seis personas de demostración"><figcaption>Se entra eligiendo una persona; no hay contraseñas reales.</figcaption></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Para que puedan juzgar la aplicación como si ya la usaran, la cargamos con diecisiete meses de una tienda ficticia del mismo tamaño que la suya: unos 2 400 clientes, miles de facturas y mensajes, dos técnicos. Los nombres, teléfonos y cifras son inventados.</p>
+<p>Hay dos herramientas que solo existen en la demo. El reloj: lo adelantamos para ver qué hace la aplicación sola con el paso de las horas. Y el teléfono simulado: nos muestra lo que le llegaría al cliente por WhatsApp y nos deja contestar como si fuéramos él. Nada sale de este computador.</p>
+<h3>En la demo</h3>
+<ol><li>Cambia a la pestaña de la demo. Debe estar en «Elige con quién entrar».</li><li>Señala la marca «Datos ficticios» abajo a la izquierda: ahí está el panel con el reloj, las personas y el teléfono (también con Ctrl+Mayús+D).</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Por qué no usar nuestros datos?</b>Los datos reales tienen información personal de sus clientes. No la usamos en una demostración.</p>
+</aside>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">Hoy</p>
+<div class="pantalla">
+<div><h2>Al entrar, cada persona ve lo que le toca</h2>
+<ul style="margin-top:22px">
+<li>Lo que requiere atención, por urgencia</li>
+<li>Lo que sale solo durante el día</li>
+<li>Lo que pasó mientras no estabas</li>
+<li>Cómo va el negocio frente a la semana anterior</li>
+</ul><span class="demo">En vivo · Valentina, administración</span></div>
+<figure><img class="captura" src="capturas/hoy-administracion.png" alt="Hoy de administración con cifras, pendientes y envíos del día"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Valentina administra la tienda. Al entrar no tiene que buscar nada: arriba ve cómo va el negocio frente a la semana anterior; después, lo único que necesita su decisión, como una oferta que espera aprobación; a la derecha, todo lo que la aplicación va a hacer sola hoy, hora por hora. Más abajo está lo que pasó desde el último turno y la nota de relevo de Laura.</p>
+<p>Fíjense en «Hoy sale solo»: felicitaciones de cumpleaños, recordatorios de visitas, la lectura de ventas de la 1:30. Hoy alguien hace eso a mano.</p>
+<h3>En la demo</h3>
+<ol><li>En «Elige con quién entrar» pulsa <b>Valentina Ríos</b>. Entra en Resultados, su página de inicio: pulsa <b>Hoy</b> en el menú. Volveremos a Resultados al final.</li><li>Recorre de arriba abajo: «Así va el negocio», «Requiere tu atención», «Hoy sale solo», «Mientras no estabas».</li><li>Abre <b>Ver nota</b> del relevo de Laura.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Las cifras son reales?</b>Son de la tienda ficticia. Con datos reales se calculan igual, desde las facturas.</p>
+<p class="pregunta"><b>¿Todos ven lo mismo?</b>No. En un momento entramos como Camilo, de atención, y su Hoy empieza por las conversaciones.</p>
+</aside>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">De la venta al acompañamiento</p>
+<div class="pantalla">
+<div><h2>Una venta de kit se vuelve bienvenida</h2>
+<ul style="margin-top:22px">
+<li>Las ventas llegan solas en cada corte: 1:30 y 6:30 p. m.</li>
+<li>La compra crea la ficha del cliente y lo inscribe en su acompañamiento</li>
+<li>La bienvenida sale por WhatsApp con su guía de cuidados</li>
+</ul><span class="demo">En vivo · Valentina</span></div>
+<div class="con-telefono"><figure><img class="captura" src="capturas/ventas-carga.png" alt="Carga manual de un informe de ventas con la compra de un kit"><figcaption>Si un corte no llega, se carga a mano.</figcaption></figure>
+<figure><img class="telefono" src="capturas/telefono-bienvenida-tel.png" alt="Bienvenida recibida en el teléfono simulado de la clienta"></figure></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Hoy alguien descarga tres informes, los cruza y crea la tarjeta en Trello. Aquí el sistema de ventas deja su informe en la carpeta compartida en cada corte y la aplicación lo lee sola. Para no esperar a la 1:30, vamos a cargar uno a mano: trae la compra de un kit de pecera de Marcela Arrieta.</p>
+<p>La aplicación reconoce que compró un kit, crea su ficha y la inscribe en el acompañamiento de «Pecera y bettera». Adelantamos el reloj y vemos lo que le llega a Marcela.</p>
+<h3>En la demo</h3>
+<ol><li>Menú <b>Conexiones</b> → <b>Sistema de ventas</b> → <b>Cargar a mano</b> → <b>Usar archivos de ejemplo</b>. Muestra la fila de Marcela Arrieta Polo y pulsa <b>Cargar 2 archivos</b>. Cierra con Escape.</li><li>Abre <b>Datos ficticios</b> y pulsa <b>+1 hora</b> tres veces (11:30 a. m.). El informe trae ventas de las 9:42 en adelante: hasta que el reloj pasa esa hora, la compra no aparece.</li><li>En el mismo panel pulsa <b>Abrir teléfono simulado</b> y elige <b>Marcela Arrieta Polo</b>. Lee la bienvenida.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Por qué no es inmediata?</b>Las ventas llegan en los cortes de 1:30 y 6:30. Si quieren la bienvenida en el momento, se puede dar de alta el cliente en mostrador. Para que llegue sola habría que conectar el sistema de facturación; necesitamos saber cuál usan.</p>
+<p class="pregunta"><b>¿Y si la factura sale a consumidor final?</b>Esa venta suma en las cifras, pero no crea cliente ni seguimiento. Hoy pasa con una de cada cuatro facturas.</p>
+</aside>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">Conversaciones</p>
+<div class="pantalla">
+<div><h2>La respuesta del cliente no se pierde</h2>
+<ul style="margin-top:22px">
+<li>Su respuesta pausa los mensajes automáticos</li>
+<li>Llega a una bandeja única con su intención y un resumen</li>
+<li>El asistente sugiere; una persona decide</li>
+<li>La cuenta atrás de 24 horas dice cuánto queda para contestar</li>
+</ul><span class="demo">En vivo · Camilo, atención</span></div>
+<figure><img class="captura" src="capturas/conversacion.png" alt="Conversación con resumen del asistente, respuesta sugerida y ficha del cliente"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Marcela contesta que el agua se puso turbia. Ese es el momento que más importa: si nadie le responde, la tienda puede perder un cliente nuevo. La aplicación detiene los mensajes automáticos para Marcela y deja su conversación para una persona.</p>
+<p>Camilo atiende WhatsApp, Facebook e Instagram en una sola bandeja, la que recibe ATIA Chat. Cada conversación muestra su intención, un resumen, una respuesta sugerida y, a la derecha, la ficha del cliente. La cuenta atrás es la ventana de 24 horas de WhatsApp: mientras está abierta se contesta con texto libre; después hay que usar una plantilla aprobada.</p>
+<h3>En la demo</h3>
+<ol><li>En el teléfono de Marcela escribe <b>Hola, el agua se puso turbia al segundo día, ¿es normal?</b> y pulsa Intro. Cierra el teléfono con la X.</li><li>Datos ficticios → Persona activa → <b>Camilo Pérez</b>. Cierra el panel. Comenta que su Hoy empieza por las conversaciones.</li><li>Menú <b>Conversaciones</b> → abre la de <b>Marcela Arrieta Polo</b>. Señala la intención, la respuesta sugerida, la ventana abierta y la ficha.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>Tuvimos quejas del asistente de ATIA, ¿esto es lo mismo?</b>No. Aquí el asistente solo responde solo el horario y la ubicación; lo demás lo sugiere y una persona lo revisa. Problemas, compras y servicios pasan siempre a una persona. Se configura en Conversaciones, pestaña Asistente.</p>
+<p class="pregunta"><b>¿Esto ya funciona con ATIA?</b>Está simulado. Para conectarlo necesitamos acceso y documentación de la API de ATIA. Si ATIA no permite automatizar, la aplicación prepara el mensaje y la persona lo envía.</p>
+</aside>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────────────────────── -->
+<section data-time="2.5">
+<p class="antetitulo">Clientes</p>
+<h2>Toda la historia del cliente, y lo dudoso a revisión</h2>
+<div class="dos" style="margin-top:22px">
+<figure><img class="captura" src="capturas/hoja-de-vida.png" alt="Hoja de vida con compras, autorizaciones y seguimiento activo"><figcaption>Hoja de vida: compras, acuarios, mensajes, autorizaciones y próxima acción.</figcaption></figure>
+<figure><img class="captura" src="capturas/revision.png" alt="Revisión de datos comparando una venta con sus posibles clientes"><figcaption>Revisión de datos: lo que la aplicación no puede decidir sola.</figcaption></figure>
+</div>
+<span class="demo">En vivo · Camilo y Valentina</span>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>La hoja de vida reemplaza a la tarjeta de Trello: qué compró, qué acuarios tiene, qué mensajes recibió, si autorizó mensajes de servicio y de promociones, y qué toca hacer después. Las notas del equipo quedan aquí, con autor y fecha.</p>
+<p>Cuando la aplicación no puede decidir sola, no adivina. Una venta con un documento que no coincide, dos fichas que parecen la misma persona o un teléfono que no sirve pasan a «Revisión de datos». Una venta dudosa no activa seguimientos hasta que alguien confirma de quién es.</p>
+<h3>En la demo</h3>
+<ol><li>En la conversación de Marcela pulsa <b>Ver hoja de vida</b>. Muestra la compra de $ 127.700 y el seguimiento «Pecera y bettera».</li><li>Datos ficticios → Persona activa → <b>Valentina Ríos</b>. Menú <b>Clientes</b> → <b>Revisión de datos</b>.</li><li>Abre el primer caso «¿De quién es la venta…?», compara los candidatos y pulsa <b>Es este cliente</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Se pueden fusionar fichas repetidas?</b>Sí, desde Revisión de datos, y la fusión se puede deshacer.</p>
+<p class="pregunta"><b>¿Qué pasa con el histórico de Trello?</b>Se importa para consultarlo, sin volver a activar mensajes a esas personas.</p>
+</aside>
+</section>
+
+<!-- 10 ────────────────────────────────────────────────────────────── -->
+<section data-time="1.5">
+<p class="antetitulo">Seguimientos</p>
+<div class="pantalla">
+<div><h2>Secuencias que trabajan solas</h2>
+<ul style="margin-top:22px">
+<li>Pecera y bettera, acuario, cumpleaños, mantenimiento, reposición y reactivación</li>
+<li>Cada una con su disparador, sus pasos y su salida</li>
+<li>Si el cliente responde, se pausa</li>
+<li>Como máximo, un mensaje automático al día y cuatro de publicidad al mes</li>
+</ul></div>
+<figure><img class="captura" src="capturas/seguimiento.png" alt="Secuencia de acompañamiento con sus pasos y resultados"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Lo que hoy es un tablero con listas por semana se convierte en secuencias automáticas. Cada una dice qué la inicia, qué mensajes envía y cuándo, y cuándo termina. El equipo puede editar los textos; si un texto cambia, WhatsApp tiene que volver a aprobar la plantilla, y la aplicación lo indica.</p>
+<p>Pusimos límites para no cansar al cliente: un mensaje automático al día y cuatro de publicidad al mes, contando el cumpleaños.</p>
+<h3>En la demo</h3>
+<ol><li>Opcional: menú <b>Seguimientos</b> → <b>Pecera y bettera</b>. Muestra los pasos y la actividad.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Por qué solo dos acompañamientos?</b>Son los dos que respaldan sus tableros y notas de voz. Se pueden crear otros sin programar.</p>
+<p class="pregunta"><b>¿El acompañamiento de acuario dura un año?</b>Hoy implica hasta 11 mensajes de publicidad al año por comprador. Proponemos acortarlo; es una de las preguntas del final.</p>
+</aside>
+</section>
+
+<!-- 11 ────────────────────────────────────────────────────────────── -->
+<section data-time="3.5">
+<p class="antetitulo">Servicios</p>
+<div class="pantalla">
+<div><h2>Del enlace a la agenda, sin llamadas</h2>
+<ul style="margin-top:22px">
+<li>Coordinación envía un enlace personal que vence a los 14 días</li>
+<li>El cliente elige entre cupos calculados por técnico, zona y tamaño del acuario</li>
+<li>La visita entra a la agenda y los recordatorios salen solos</li>
+</ul><span class="demo">En vivo · Daniela, coordinación</span></div>
+<div class="telefonos"><img class="telefono" src="capturas/telefono-enlace-tel.png" alt="Invitación con el botón Elegir fecha en el teléfono de la clienta"><img class="telefono" src="capturas/reserva-movil.png" alt="Página de reserva con días y horas disponibles"><img class="telefono" src="capturas/reserva-lista-movil.png" alt="Confirmación de la visita agendada"></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>El tablero de mantenimiento tiene decenas de personas que nunca respondieron. Una llamada exige que coincidan dos agendas; un enlace no. Daniela coordina las visitas. Silvia Romero pidió un mantenimiento: Daniela le envía un enlace personal y Silvia elige el día y la hora desde su teléfono, entre cupos reales que ya consideran la duración de la visita y el traslado. El festivo del martes no aparece.</p>
+<p>Al confirmar, la visita entra a la agenda del técnico y la aplicación envía sola la confirmación y los recordatorios.</p>
+<h3>En la demo</h3>
+<ol><li>Datos ficticios → Persona activa → <b>Daniela Ortiz</b>. Cierra el panel. Menú <b>Servicios</b> → pestaña <b>Solicitudes</b>.</li><li>En la tarjeta de <b>Silvia Romero</b> pulsa <b>Enviar enlace</b>; lee el mensaje y pulsa <b>Enviar enlace</b> en el diálogo.</li><li>Datos ficticios → <b>+15 min</b>: con el reloj en pausa, los mensajes esperan en cola y salen cuando avanza.</li><li><b>Abrir teléfono simulado</b> → <b>Silvia Romero</b>. En el <b>último</b> mensaje pulsa <b>Elegir fecha</b> (los de arriba son invitaciones viejas, ya vencidas).</li><li>Elige un día, una hora y pulsa <b>Confirmar visita</b>.</li><li>Vuelve con el botón <b>Atrás</b> del navegador (una o dos veces) hasta Solicitudes y abre la pestaña <b>Agenda</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Y si el cliente no tiene autorizadas las promociones?</b>Depende de quién empezó. Si el cliente pidió la visita, o es el mantenimiento que trae su kit, el enlace es un mensaje de servicio y sale igual. Si la invitación nace de la aplicación para venderle otra visita, es publicidad: solo sale con su autorización, y la aplicación dice por qué no salió.</p>
+<p class="pregunta"><b>¿Por qué no con la cédula?</b>La cédula no prueba que quien reserva es el cliente. El enlace llega a su propio WhatsApp y, antes de enviar al técnico, alguien verifica la dirección.</p>
+</aside>
+</section>
+
+<!-- 12 ────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">Técnico y cliente</p>
+<div class="pantalla">
+<div><h2>El técnico cierra la visita desde su teléfono</h2>
+<ul style="margin-top:22px">
+<li>Ruta del día, cómo llegar y llamar</li>
+<li>Lista de revisión, parámetros del agua y fotos de antes y después</li>
+<li>Funciona sin señal y envía al recuperarla</li>
+<li>El cliente recibe el reporte, pide el producto recomendado y califica</li>
+</ul><span class="demo">En vivo · Andrés, técnico</span></div>
+<div class="telefonos"><img class="telefono" src="capturas/tecnico-dia-movil.png" alt="Mi día del técnico con su siguiente visita"><img class="telefono" src="capturas/tecnico-reporte-movil.png" alt="Paso del reporte con los parámetros del agua"><img class="telefono" src="capturas/reporte-cliente-movil.png" alt="Reporte que recibe el cliente con el producto recomendado y la encuesta"></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Andrés es técnico. En su teléfono ve la ruta del día y, en cada visita, el historial del acuario. Al llegar sigue un reporte por pasos: estado inicial, revisión, actividades, parámetros del agua, fotos, recomendaciones y el producto que sugiere. Si en la casa no hay señal, sigue trabajando y el reporte sale al recuperarla.</p>
+<p>El cliente recibe un enlace a su reporte. Ahí está lo que hizo el técnico, con fotos, y el producto recomendado con un botón «Lo quiero» que le crea una tarea a atención. También califica la visita con un toque. El técnico recomienda cada cuánto volver, y esa fecha alimenta la siguiente invitación.</p>
+<h3>En la demo</h3>
+<ol><li>Si sigue abierto el teléfono de Silvia, ciérralo con la X. Datos ficticios → Persona activa → <b>Andrés Mejía</b>. Cierra el panel.</li><li>En «Mi día», Andrés tiene una visita en curso desde las 8:00 y otra a las 2:00 p. m. Muestra la ruta de hoy.</li><li>Pulsa <b>Seguir con el reporte</b> y recorre uno o dos pasos con <b>Siguiente</b>.</li><li>Para el resto del reporte y la vista del cliente, vuelve a esta diapositiva: las capturas son del teléfono.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Las fotos se guardan en WorkDrive?</b>Se guardan en la aplicación. WorkDrive queda solo para leer los informes de ventas, si nos dan acceso.</p>
+<p class="pregunta"><b>¿Cada cuánto se invita a repetir?</b>Por defecto a las cuatro semanas, pero manda la frecuencia que recomienda el técnico para ese acuario.</p>
+</aside>
+</section>
+
+<!-- 13 ────────────────────────────────────────────────────────────── -->
+<section data-time="3.5">
+<p class="antetitulo">Ofertas</p>
+<div class="pantalla">
+<div><h2>Ofertas a quien sí puede recibirlas</h2>
+<ul style="margin-top:22px">
+<li>Por segmento, con audiencia y costo estimados antes de enviar</li>
+<li>Excluye a quien no autorizó o pidió la baja, y dice por qué</li>
+<li>Solo con plantillas que WhatsApp ya aprobó</li>
+<li>Nunca en domingo ni en festivo</li>
+</ul><span class="demo">En vivo · Valentina</span></div>
+<figure><img class="captura" src="capturas/oferta-bloqueada.png" alt="Oferta por aprobar con su audiencia, exclusiones y el aviso de plantilla en revisión"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Nos pidieron enviar ofertas a todos los clientes. En WhatsApp cada mensaje de publicidad cuesta, exige que el cliente lo haya autorizado y, por ley, solo puede salir en ciertos horarios. Enviarle a toda la base sería caro y arriesgado.</p>
+<p>Miren la oferta de Reyes que espera aprobación: de 678 clientes que cumplen las condiciones, solo 188 la recibirían; casi todos los demás nunca autorizaron promociones. Y aunque Valentina quisiera aprobarla, no puede: WhatsApp todavía está revisando la plantilla. Así funciona en la realidad, y la aplicación no lo esconde.</p>
+<p>Ahora creamos una oferta que sí puede salir, para los clientes que compran alimento cada mes. Si la programamos para el martes 8, que es festivo, la aplicación la corre sola al miércoles a las 7:00.</p>
+<h3>En la demo</h3>
+<ol><li>Datos ficticios → Persona activa → <b>Valentina Ríos</b>. Cierra el panel. Menú <b>Hoy</b> → en «Requiere tu atención» pulsa <b>Revisar y aprobar</b>.</li><li>Muestra la audiencia, los excluidos con su motivo y el aviso «La plantilla no está aprobada por WhatsApp».</li><li>Pestaña <b>Segmentos</b> → <b>Compran alimento cada mes</b> → <b>Crear oferta para este grupo</b>. Muestra el conteo y pulsa <b>Siguiente</b>.</li><li>Plantilla: <b>Producto del mes</b>. Acepta la sugerencia del asistente y pulsa <b>Siguiente</b>.</li><li><b>Programar fecha y hora</b>: fecha <b>8 de diciembre de 2026</b>, hora <b>10:00</b>. Lee el aviso de que se corre al siguiente momento permitido. <b>Siguiente</b>.</li><li>Nombre: <b>Alimento de diciembre</b>. Pulsa <b>Aprobar y programar</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Cuánto cuesta cada mensaje?</b>Depende de la tarifa vigente de WhatsApp para Colombia y del proveedor. La aplicación la tiene como valor configurable y estima el costo antes de enviar.</p>
+<p class="pregunta"><b>¿Quién puede crear ofertas?</b>Atención las prepara y las envía a aprobación; solo la administración las aprueba.</p>
+<p class="pregunta"><b>¿Y los clientes antiguos sin autorización?</b>No reciben promociones hasta que la den. Se puede registrar en mostrador o en un mensaje de servicio.</p>
+</aside>
+</section>
+
+<!-- 14 ────────────────────────────────────────────────────────────── -->
+<section data-time="2">
+<p class="antetitulo">Cumpleaños y bonos</p>
+<div class="pantalla">
+<div><h2>Un bono que se canjea en caja</h2>
+<ul style="margin-top:22px">
+<li>Felicitación a las 9:00 con un código único</li>
+<li>En caja se busca por código o celular y se registra con la factura</li>
+<li>Al llegar la venta, el bono queda asociado y suma en Resultados</li>
+</ul><span class="demo">En vivo · Camilo</span></div>
+<div class="con-telefono"><figure><img class="captura" src="capturas/canje.png" alt="Pantalla de canje en mostrador con el bono encontrado"></figure>
+<figure><img class="telefono" src="capturas/telefono-cumpleanos-tel.png" alt="Felicitación de cumpleaños con el código del bono"></figure></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Hoy cumple años Sofía Bolaño. A las 9:00 le llegó la felicitación con un bono del 15 % y un código único. Cuando va a la tienda, quien atiende en caja busca el bono por el código o por su celular, ve si sigue vigente y lo marca como usado con el número de factura. Así nadie usa el mismo bono dos veces, y cuando llega la venta del corte, el bono queda asociado a esa compra y la tienda sabe cuánto vendió gracias a los cumpleaños.</p>
+<h3>En la demo</h3>
+<ol><li>Datos ficticios → Persona activa → <b>Camilo Pérez</b> → <b>Abrir teléfono simulado</b> → <b>Sofía Bolaño Sierra</b>. Anota el código del último mensaje (PEZ-…). Cierra el teléfono y el panel.</li><li>Menú <b>Ofertas</b> → pestaña <b>Canje</b>. Escribe el código en «Código o celular» y pulsa <b>Buscar</b>.</li><li>Total antes del descuento: <b>51600</b>. Factura de la compra: <b>FEV 40001</b>. Pulsa <b>Marcar como usado</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Hasta cuándo vale?</b>Hasta fin de mes; si el cumpleaños cae en los últimos siete días, hasta el 7 del mes siguiente. Se puede cambiar en Ajustes.</p>
+<p class="pregunta"><b>¿Y si cumple en domingo o festivo?</b>La felicitación sale el día hábil anterior, porque es publicidad.</p>
+</aside>
+</section>
+
+<!-- 15 ────────────────────────────────────────────────────────────── -->
+<section data-time="2">
+<p class="antetitulo">Conexiones</p>
+<div class="pantalla">
+<div><h2>Si una conexión falla, se nota y se recupera</h2>
+<ul style="margin-top:22px">
+<li>Hoy y Conexiones avisan si no llegó un corte</li>
+<li>Lo pendiente espera en cola</li>
+<li>Al reconectar se lee lo que faltaba, sin duplicar facturas ni mensajes</li>
+</ul><span class="demo">En vivo · Valentina</span></div>
+<figure><img class="captura" src="capturas/conexiones-caida.png" alt="Conexiones con el sistema de ventas caído y su alerta"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Una aplicación que depende de otros sistemas tiene que decir cuándo algo no funciona. Si el informe de la 1:30 no llega, no puede quedarse callada mientras los clientes nuevos se quedan sin bienvenida. Vamos a provocar una caída del sistema de ventas.</p>
+<p>Hoy muestra la alerta, Conexiones muestra qué falló y qué espera en cola. Al reconectar, la aplicación lee la ventana de tiempo que faltaba y no duplica facturas ni mensajes.</p>
+<h3>En la demo</h3>
+<ol><li>Datos ficticios → Persona activa → <b>Valentina Ríos</b>. En «Fallos de conexión» activa <b>Sistema de ventas</b> (caída total).</li><li>Pulsa <b>+1 hora</b> dos veces para pasar el corte de la 1:30. Cierra el panel.</li><li>Menú <b>Hoy</b>: en «Requiere tu atención» aparece «Sistema de facturación: la conexión está caída». Menú <b>Conexiones</b>: muestra la tarjeta caída y su cola.</li><li>Datos ficticios → desactiva el fallo de <b>Sistema de ventas</b>. En Conexiones pulsa <b>Reconectar</b> o <b>Sincronizar ahora</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Quién se entera?</b>La administración en Hoy y en el centro de notificaciones. Si se conecta Zoho Cliq, también llega una copia al chat del equipo.</p>
+</aside>
+</section>
+
+<!-- 16 ────────────────────────────────────────────────────────────── -->
+<section data-time="2">
+<p class="antetitulo">Resultados</p>
+<div class="pantalla">
+<div><h2>Qué produjo el seguimiento</h2>
+<ul style="margin-top:22px">
+<li>Ventas, clientes nuevos y recompra frente al periodo anterior</li>
+<li>Ventas asociadas a mensajes, ofertas y bonos</li>
+<li>Cada cifra abre la lista de clientes para actuar</li>
+<li>Un resumen semanal para el dueño</li>
+</ul><span class="demo">En vivo · Valentina</span></div>
+<figure><img class="captura" src="capturas/resultados.png" alt="Resumen del negocio con ventas e indicadores"></figure>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>La pregunta del dueño es simple: ¿esto vende? Resultados responde con reglas fijas. Una venta se asocia al seguimiento si el cliente compra en los 14 días siguientes a un mensaje entregado, o si usa un bono. Cada cifra se puede abrir para ver la lista de clientes que la forman y actuar sobre ellos. Cada lunes la aplicación prepara un resumen semanal.</p>
+<h3>En la demo</h3>
+<ol><li>Menú <b>Resultados</b>. Recorre el resumen y abre una cifra para mostrar la lista que la forma.</li><li>Si hay tiempo, muestra la pestaña de Servicios o de Ofertas.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿La inteligencia artificial calcula estas cifras?</b>No. Las cifras salen siempre de reglas fijas sobre las facturas. El asistente solo ayuda a redactar y a interpretar, y se puede apagar en Ajustes.</p>
+<p class="pregunta"><b>¿Y si el cliente habría comprado igual?</b>Es posible. Por eso las ofertas pueden dejar un grupo de control sin mensaje, para comparar.</p>
+</aside>
+</section>
+
+<!-- 17 ────────────────────────────────────────────────────────────── -->
+<section data-time="2">
+<p class="antetitulo">WhatsApp</p>
+<h2>WhatsApp, como funciona de verdad</h2>
+<div class="rejilla r2" style="margin-top:24px">
+<div class="tarjeta"><h3>Ventana de 24 horas</h3>Después de que el cliente escribe, hay 24 horas para responder con texto libre. Fuera de ella, solo con plantillas aprobadas por WhatsApp.</div>
+<div class="tarjeta"><h3>Dos autorizaciones</h3>Una para mensajes de servicio y otra para promociones. La baja puede ser solo de promociones o de todo.</div>
+<div class="tarjeta"><h3>Cada mensaje tiene costo</h3>La publicidad cuesta más que el servicio. La aplicación estima el costo antes de enviar.</div>
+<div class="tarjeta"><h3>Horario legal</h3>Publicidad de lunes a viernes de 7:00 a 19:00 y sábados de 8:00 a 15:00; nunca domingos ni festivos.</div>
+</div>
+<p class="bajada" style="margin-top:22px">Camino propuesto: ATIA Chat recibe y envía. Si ATIA no permite automatizar, la aplicación prepara el mensaje y una persona lo envía.</p>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>La primera versión enviaba mensajes como si WhatsApp no tuviera reglas. Las tiene, y la aplicación las respeta desde el diseño: la ventana de 24 horas, las plantillas aprobadas, las dos autorizaciones y el costo por mensaje. El horario de publicidad es el que fija la Ley 2300 de 2023, y no se puede cambiar en Ajustes.</p>
+<p>Para el canal proponemos seguir con ATIA Chat, que ya concentra WhatsApp, Facebook e Instagram. Si su API no permite automatizar, la aplicación funciona igual en modo asistido: prepara el mensaje y la persona lo envía y lo marca. Tener un número propio aparte dividiría las conversaciones de sus clientes en dos; no lo recomendamos sin hablarlo.</p>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Cuánto vamos a gastar en mensajes?</b>A su escala, del orden de 10 a 15 mensajes proactivos al día, el costo es bajo. Lo calculamos con la tarifa vigente cuando confirmemos el canal.</p>
+<p class="pregunta"><b>¿Por qué hay que pedir autorización?</b>La exigen WhatsApp y la ley de protección de datos. Sin ella, los mensajes de publicidad se pueden bloquear o reportar.</p>
+</aside>
+</section>
+
+<!-- 18 ────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">Dónde cambiamos lo pedido</p>
+<h2>Lo que pidieron y lo que proponemos</h2>
+<table>
+<thead><tr><th>Lo pedido</th><th>Por qué no sirve tal cual</th><th>Lo que hace esta versión</th></tr></thead>
+<tbody>
+<tr><td>Subir tres informes de Excel dos veces al día</td><td>Mantiene el trabajo manual</td><td>Lectura automática de cada corte, con alertas y reintentos</td></tr>
+<tr><td>Bienvenida inmediata tras la compra</td><td>Las ventas llegan en cortes</td><td>Se envía al detectar la venta; alta en mostrador para el momento</td></tr>
+<tr><td>Oferta general a todos los clientes</td><td>Costosa, sin autorización y con horario legal</td><td>Campañas por segmento, aprobadas, con tope mensual</td></tr>
+<tr><td>Alerta de inactividad a los dos meses</td><td>No distingue al comprador ocasional</td><td>Ciclo de recompra por categoría y por cliente</td></tr>
+<tr><td>Reservar el mantenimiento con la cédula</td><td>No verifica identidad ni protege al técnico</td><td>Enlace personal por WhatsApp y dirección verificada</td></tr>
+<tr><td>Franjas de un cupo; repetir a las cuatro semanas</td><td>Ignoran duración, traslado y tipo de acuario</td><td>Cupos calculados y frecuencia que recomienda el técnico</td></tr>
+<tr><td>Avisos en Zoho Cliq y fotos en WorkDrive</td><td>Dependen de accesos sin confirmar</td><td>Avisos y archivos propios; Cliq como copia opcional</td></tr>
+</tbody></table>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Esta es la parte más importante de la reunión. Cada fila es algo que pidieron y que decidimos resolver de otra manera. En ninguna cambiamos el objetivo: cambiamos el camino, porque el camino literal era más caro, más frágil o dejaba el trabajo manual donde estaba.</p>
+<p>Recorran la tabla con nosotros. Si en alguna fila el cambio no les sirve, ese es exactamente el comentario que necesitamos.</p>
+<h3>En la demo</h3>
+<ol><li>No hace falta. Si preguntan por una fila, vuelve con G a la diapositiva donde se vio.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Podemos volver a lo que pedimos?</b>Sí, si el negocio lo necesita. Les explicaremos el costo o el riesgo de esa opción y decidimos juntos.</p>
+</aside>
+</section>
+
+<!-- 19 ────────────────────────────────────────────────────────────── -->
+<section data-time="1.5">
+<p class="antetitulo">Lo que agregamos</p>
+<h2>Funciones que no pidieron y conviene tener</h2>
+<div class="rejilla r3" style="margin-top:26px">
+<div class="tarjeta"><h3>Ventas asociadas</h3>Saber qué vendió cada mensaje, oferta y bono.</div>
+<div class="tarjeta"><h3>Segmentos de clientes</h3>Por cuándo compró, cuánto compra y cuánto gasta.</div>
+<div class="tarjeta"><h3>Planes de mantenimiento</h3>Visitas recurrentes para quien quiere olvidarse del acuario.</div>
+<div class="tarjeta"><h3>Parámetros del agua</h3>La evolución de cada acuario, visita tras visita.</div>
+<div class="tarjeta"><h3>Encuesta de un toque</h3>Cómo le pareció la visita, sin formularios.</div>
+<div class="tarjeta"><h3>Ayuda de redacción</h3>Inteligencia artificial que redacta; las cifras usan reglas fijas.</div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Ustedes conocen la tienda; nosotros conocemos lo que suele funcionar en aplicaciones de este tipo. Estas funciones no estaban en la lista y creemos que aportan. Ninguna es obligatoria: si alguna no les interesa, sale de la primera versión y queda más simple.</p>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Esto encarece el proyecto?</b>Algunas son pequeñas y otras no. Cuando acordemos el alcance de la primera versión, cada una tendrá su estimación.</p>
+</aside>
+</section>
+
+<!-- 20 ────────────────────────────────────────────────────────────── -->
+<section data-time="1.5">
+<p class="antetitulo">Ajustes</p>
+<h2>Reglas listas para usar, y todas se pueden cambiar</h2>
+<div class="rejilla r3" style="margin-top:24px">
+<div class="tarjeta"><h3>Mensajes de servicio</h3>De 7:00 a 19:00. El recordatorio del día de la visita, a las 7:30.</div>
+<div class="tarjeta"><h3>Topes</h3>Un mensaje automático al día y cuatro de publicidad al mes.</div>
+<div class="tarjeta"><h3>Cumpleaños</h3>Felicitación a las 9:00 y bono hasta fin de mes.</div>
+<div class="tarjeta"><h3>Mantenimiento incluido</h3>Uno por kit de acuario, vigente 90 días.</div>
+<div class="tarjeta"><h3>Visita</h3>Dos horas más 30 minutos de traslado, según tamaño y tipo de servicio.</div>
+<div class="tarjeta"><h3>Clientes inactivos</h3>A los 90 y 180 días sin comprar.</div>
+</div>
+<p class="bajada">La única regla fija es el horario legal de publicidad.</p>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>En la primera versión les mostramos estas reglas como decisiones pendientes. Esta vez cada una tiene un valor razonable y la aplicación funciona desde el primer día. Si alguno no se ajusta a la tienda, se cambia en Ajustes sin programar. Nos sirve que hoy nos digan cuáles cambiarían.</p>
+<h3>En la demo</h3>
+<ol><li>Opcional: con Valentina, menú <b>Ajustes</b> → <b>Reglas</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Quién puede cambiar las reglas?</b>La administración. Cada cambio queda en el registro de actividad con autor y fecha.</p>
+</aside>
+</section>
+
+<!-- 21 ────────────────────────────────────────────────────────────── -->
+<section data-time="3">
+<p class="antetitulo">Lo que necesitamos de ustedes</p>
+<h2>Cinco respuestas para seguir</h2>
+<div class="preguntas">
+<div><p style="margin:0"><strong>Acceso a la API de ATIA Chat</strong><span>Para confirmar plantillas, estados de entrega y canales disponibles.</span></p></div>
+<div><p style="margin:0"><strong>Qué sistema de facturación usan</strong><span>Y si puede programar el envío de sus informes.</span></p></div>
+<div><p style="margin:0"><strong>Si en caja se puede pedir la cédula</strong><span>Una de cada cuatro facturas sale a consumidor final y esos compradores quedan sin seguimiento.</span></p></div>
+<div><p style="margin:0"><strong>Cómo se reconoce un kit en la factura</strong><span>Hoy parece venderse por componentes.</span></p></div>
+<div><p style="margin:0"><strong>Si aceptan acortar el acompañamiento de acuario</strong><span>Hoy implica hasta 11 mensajes de publicidad por comprador al año.</span></p></div>
+</div>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Para pasar de prototipo a aplicación necesitamos cinco respuestas. Ninguna bloquea el trabajo de hoy, pero cada una cambia cuánto podemos automatizar.</p>
+<p>La primera y la segunda son técnicas: sin acceso a ATIA y sin saber qué sistema de facturación usan, no podemos confirmar cómo se conecta todo. La tercera es de operación en caja. La cuarta nos dice cómo detectar una venta de kit. La quinta es comercial: un año de mensajes de publicidad puede cansar al cliente y gastar el tope mensual.</p>
+<h3>En la demo</h3>
+<ol><li>Anota quién responde cada pregunta y para cuándo.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Qué pasa si ATIA no tiene API?</b>La aplicación funciona en modo asistido: prepara el mensaje y la persona lo envía desde ATIA. Se pierde automatización, no funciones.</p>
+</aside>
+</section>
+
+<!-- 22 ────────────────────────────────────────────────────────────── -->
+<section class="oscura" data-time="1.5">
+<p class="antetitulo">Siguientes pasos</p>
+<h2 style="font-size:52px">Ahora queremos escucharlos</h2>
+<div class="rejilla r4" style="margin-top:34px">
+<div class="tarjeta"><span class="num">HOY</span><h3>Su opinión</h3>Qué les sirve, qué cambiarían y qué falta.</div>
+<div class="tarjeta"><span class="num">HOY</span><h3>Acuerdos por escrito</h3>Registramos acuerdos, cambios pedidos y pendientes.</div>
+<div class="tarjeta"><span class="num">DESPUÉS</span><h3>Ajustes</h3>Corregimos el prototipo con lo acordado y lo revisamos de nuevo.</div>
+<div class="tarjeta"><span class="num">DESPUÉS</span><h3>Primera versión</h3>Con su visto bueno, definimos alcance, plan y costo.</div>
+</div>
+<span class="sello" style="margin-top:34px">Nada de lo mostrado queda aprobado hasta que ustedes lo confirmen por escrito</span>
+<aside class="notas">
+<h3>Qué decir</h3>
+<p>Esto es lo que proponemos; ahora lo importante es lo que piensan ustedes. Para cada parte que vimos nos sirve saber tres cosas: qué les sirve tal como está, qué cambiarían y qué echan en falta.</p>
+<p>Vamos a registrar lo que acordemos, lo que pidan cambiar y lo que quede pendiente con su responsable. Con eso ajustamos el prototipo y lo revisamos otra vez antes de definir el alcance de la primera versión.</p>
+<h3>En la demo</h3>
+<ol><li>Con G vuelve a cualquier diapositiva que el equipo quiera revisar.</li><li>Lee en voz alta los acuerdos y pendientes antes de cerrar.</li><li>Al terminar: Datos ficticios → <b>Reiniciar datos</b> → <b>Sí, reiniciar datos</b>.</li></ol>
+<h3>Si preguntan</h3>
+<p class="pregunta"><b>¿Cuándo estaría la primera versión?</b>Lo definimos cuando acordemos el alcance; depende sobre todo de las conexiones con ATIA y con el sistema de facturación.</p>
+<p class="pregunta"><b>¿Queda algo aprobado hoy?</b>Solo lo que ustedes confirmen expresamente y quede registrado.</p>
+</aside>
+</section>
+
+</div><aside id="side" class="guia" aria-label="Notas del presentador" hidden></aside></main>
+<div id="console" hidden><header><strong>Vista del presentador</strong><span>Tiempo <b id="elapsed"></b> · Plan hasta aquí <b id="ritmo"></b> · Reloj <b id="clock"></b></span></header><div id="previews"><div>Actual<div id="currentPreview" class="preview"></div></div><div>Siguiente<div id="nextPreview" class="preview"></div></div></div><div id="speaker" class="guia"></div></div>
+<progress id="progress" aria-label="Progreso"></progress>
+<nav aria-label="Controles de presentación"><button id="back" aria-label="Diapositiva anterior">Anterior</button><span id="count" aria-live="polite" aria-atomic="true"></span><button id="forward">Siguiente</button><button id="notes">Notas</button><button id="present">Presentador</button><button id="indexButton">Índice</button><button id="full">Pantalla completa</button><button id="help" aria-label="Ayuda de atajos">?</button></nav>
+<dialog id="modal" aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="contents"></div><form method="dialog"><button>Cerrar</button></form></dialog>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const stage=byId("stage");
+const slides=Array.from(stage.querySelectorAll("section"));
+const presenter=new URL(location.href).searchParams.has("presentador");
+const titles=slides.map(slide=>slide.querySelector("h1,h2").textContent);
+const minutes=slides.map(s=>Number(s.dataset.time)||0);
+const total=minutes.reduce((a,b)=>a+b,0);
+const fmt=m=>{const s=Math.round(m*60);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+// Si falta una captura, se muestra su texto alternativo en lugar del icono de imagen rota.
+document.addEventListener("error",e=>{
+ const img=e.target;
+ if(img instanceof HTMLImageElement&&!img.dataset.falta){img.dataset.falta="1";img.style.minHeight="120px";img.removeAttribute("src")}
+},true);
+let before=0;
+slides.forEach((slide,i)=>{
+ slide.style.setProperty("--nivel",((i+1)/slides.length*100)+"%");
+ slide.dataset.plan=before;before+=minutes[i];
+ const aside=slide.querySelector(".notas");
+ const foot=document.createElement("footer");
+ const left=document.createElement("span");left.textContent="MR. PEZ · Prototipo v2 · Propuesta del equipo con datos ficticios";
+ const right=document.createElement("span");right.textContent=fmt(minutes[i])+" min · "+(i+1)+" / "+slides.length;
+ foot.append(left,right);aside.before(foot);
+});
+const last=slides.length-1;
+const clamp=n=>Math.min(last,Math.max(0,n));
+function fromHash(){
+ const n=Number(location.hash.slice(1));
+ return Number.isInteger(n)&&n>0?clamp(n-1):0;
+}
+let current=fromHash(),child=null;
+const initialStart=Number(new URL(location.href).searchParams.get("inicio"));
+const started=presenter&&initialStart>0?initialStart:Date.now();
+const syncKey="mrpez-presentacion-v2:"+location.pathname;
+let channel;
+try{channel=new BroadcastChannel(syncKey)}catch{}
+function broadcast(){
+ const msg={key:syncKey,slide:current,stamp:Date.now()};
+ if(channel)channel.postMessage(msg);
+ else try{localStorage.setItem(syncKey,JSON.stringify(msg))}catch{}
+ const peer=presenter?window.opener:child;
+ if(peer&&!peer.closed)peer.postMessage(msg,location.origin==="null"?"*":location.origin);
+}
+function receive(msg){
+ if(msg?.key===syncKey&&Number.isInteger(msg.slide)&&msg.slide!==current)goto(msg.slide,false);
+}
+if(channel)channel.onmessage=e=>receive(e.data);
+window.addEventListener("storage",e=>{
+ if(e.key===syncKey&&e.newValue)try{receive(JSON.parse(e.newValue))}catch{}
+});
+window.addEventListener("message",e=>{
+ if(e.origin===location.origin&&(e.source===child||e.source===window.opener))receive(e.data);
+});
+function fit(box){
+ box.style.setProperty("--scale",Math.min(box.clientWidth/1280,box.clientHeight/720));
+}
+function preview(box,i){
+ box.replaceChildren();
+ if(i<=last){const copy=slides[i].cloneNode(true);copy.classList.add("active");box.append(copy)}
+ else box.textContent="Fin de la presentación";
+ fit(box);
+}
+function draw(){
+ slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+ byId("count").textContent=(current+1)+" / "+slides.length;
+ byId("progress").max=slides.length;byId("progress").value=current+1;
+ byId("back").disabled=current===0;byId("forward").disabled=current===last;
+ const notes=slides[current].querySelector(".notas").innerHTML;
+ byId("side").innerHTML=notes;byId("side").scrollTop=0;
+ if(presenter){
+  preview(byId("currentPreview"),current);preview(byId("nextPreview"),current+1);
+  byId("speaker").innerHTML=notes;tick();
+ }
+ fit(stage);
+}
+function goto(n,send=true){
+ current=clamp(n);
+ if(location.hash!=="#"+(current+1)){
+  try{history.replaceState(null,"","#"+(current+1))}catch{location.hash=String(current+1)}
+ }
+ draw();if(send)broadcast();
+}
+function toggleNotes(){
+ if(presenter)return;
+ const side=byId("side");side.hidden=!side.hidden;
+ byId("notes").setAttribute("aria-expanded",String(!side.hidden));fit(stage);
+}
+function openPresenter(){
+ const url=new URL(location.href);
+ url.searchParams.set("presentador","1");url.searchParams.set("inicio",started);
+ child=window.open(url.href,"mrpezPresentadorV2","popup,width=1120,height=850");
+ if(child)child.focus();else showDialog("Presentador","Permite ventanas emergentes para abrir la vista del presentador.");
+}
+async function fullscreen(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{showDialog("Pantalla completa","Usa el modo de pantalla completa del navegador.")}
+}
+function showDialog(title,message){
+ byId("dialogTitle").textContent=title;
+ const content=byId("contents");content.replaceChildren();
+ if(message)content.textContent=message;
+ else titles.forEach((t,i)=>{
+  const button=document.createElement("button");button.textContent=(i+1)+". "+t;
+  if(i===current)button.setAttribute("aria-current","step");
+  button.onclick=()=>{byId("modal").close();goto(i)};
+  content.append(button);
+ });
+ if(!byId("modal").open)byId("modal").showModal();
+}
+const help=()=>showDialog("Atajos","Flecha derecha, abajo o espacio para avanzar. Izquierda o arriba para volver. Inicio y Fin para saltar. N muestra las notas. P abre el presentador. G abre el índice. F activa pantalla completa. ? abre esta ayuda. Escape cierra el diálogo. También puedes pulsar un borde o deslizar horizontalmente.");
+byId("back").onclick=()=>goto(current-1);
+byId("forward").onclick=()=>goto(current+1);
+byId("notes").onclick=toggleNotes;byId("notes").setAttribute("aria-expanded","false");
+byId("indexButton").onclick=()=>showDialog("Índice");
+byId("present").onclick=openPresenter;byId("full").onclick=fullscreen;byId("help").onclick=help;
+document.addEventListener("keydown",e=>{
+ if(byId("modal").open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key===" "&&e.target.closest("button"))return;
+ const actions={ArrowRight:()=>goto(current+1),ArrowDown:()=>goto(current+1)," ":()=>goto(current+1),ArrowLeft:()=>goto(current-1),ArrowUp:()=>goto(current-1),Home:()=>goto(0),End:()=>goto(last),n:toggleNotes,p:()=>{if(!presenter)openPresenter()},g:()=>showDialog("Índice"),f:fullscreen,"?":help};
+ const action=actions[e.key]||actions[e.key.toLowerCase()];
+ if(action){e.preventDefault();action()}
+});
+let touch=null,suppressClick=0;
+stage.addEventListener("touchstart",e=>{touch=e.touches[0]},{passive:true});
+stage.addEventListener("touchcancel",()=>{touch=null});
+stage.addEventListener("touchend",e=>{
+ if(!touch)return;
+ const end=e.changedTouches[0],dx=end.clientX-touch.clientX,dy=end.clientY-touch.clientY;
+ touch=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClick=Date.now()+500;goto(current+(dx<0?1:-1))}
+},{passive:true});
+stage.addEventListener("click",e=>{
+ if(Date.now()<suppressClick)return;
+ const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+ if(x<.13)goto(current-1);if(x>.87)goto(current+1);
+});
+window.addEventListener("hashchange",()=>goto(fromHash()));
+byId("desk").hidden=presenter;byId("console").hidden=!presenter;
+byId("present").hidden=presenter;byId("notes").hidden=presenter;
+function tick(){
+ if(!presenter)return;
+ const s=Math.max(0,Math.floor((Date.now()-started)/1000));
+ byId("elapsed").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ const plan=Number(slides[current].dataset.plan);
+ byId("ritmo").textContent=fmt(plan)+" de "+fmt(total);
+ byId("ritmo").classList.toggle("atrasado",s/60>plan+Number(minutes[current])+1);
+ byId("clock").textContent=new Date().toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"});
+}
+if(presenter){document.title="Presentador | MR. PEZ";tick();setInterval(tick,1000)}
+const observer=new ResizeObserver(entries=>entries.forEach(entry=>fit(entry.target)));
+[stage,byId("currentPreview"),byId("nextPreview")].forEach(el=>observer.observe(el));
+goto(current,false);
+</script>
+</body>
+</html>

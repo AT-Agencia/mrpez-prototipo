@@ -1,0 +1,95 @@
+/*
+ * Base del prototipo v2 (PV-04). Solo elementos HTML y utilidades globales mínimas;
+ * las clases de componente van en componentes.css con el prefijo `.ui-`.
+ * Dirección «Agua clara»: superficies neutras frías, Profundo como tinta, Laguna para la acción.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-padding-top: calc(var(--alto-barra-superior) + var(--s-4));
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--lienzo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--t-base);
+  line-height: var(--l-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Títulos: Montserrat (local) en peso 650–700 ──────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  color: var(--texto);
+  text-wrap: balance;
+}
+h1 { font-size: var(--t-28); line-height: var(--l-28); font-weight: var(--p-28); letter-spacing: var(--e-28); }
+h2 { font-size: var(--t-22); line-height: var(--l-22); font-weight: var(--p-22); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-18); line-height: var(--l-18); font-weight: var(--p-18); }
+h4 { font-size: var(--t-16); line-height: var(--l-16); font-weight: 600; }
+@media (max-width: 767px) {
+  h1 { font-size: var(--t-22); line-height: var(--l-22); }
+  h2 { font-size: var(--t-18); line-height: var(--l-18); }
+}
+
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+dl, dd { margin: 0; }
+figure { margin: 0; }
+small { font-size: var(--t-13); line-height: var(--l-13); }
+strong, b { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--divisoria); margin: var(--s-6) 0; }
+
+a { color: var(--laguna-700); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accion-hover); text-decoration-thickness: 2px; }
+
+img, svg, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+textarea { resize: vertical; }
+
+kbd {
+  font-family: var(--fuente-texto);
+  font-size: var(--t-12);
+  line-height: var(--l-12);
+  font-weight: 600;
+}
+
+/* Foco visible: contorno de 2 px Profundo con separación de 2 px. */
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: var(--r-xs); }
+[tabindex="-1"]:focus { outline: none; }
+
+/* Cifras, horas y fechas alineadas. */
+table, time, .cifra { font-variant-numeric: tabular-nums; }
+::selection { background: var(--seleccion); color: var(--texto); }
+
+/* Barras de desplazamiento discretas. */
+* { scrollbar-width: thin; scrollbar-color: var(--n-200) transparent; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Modo de prueba y movimiento reducido: sin animaciones ni transiciones. */
+:root.sin-animaciones *, :root.sin-animaciones *::before, :root.sin-animaciones *::after {
+  animation-duration: 0s !important; animation-delay: 0s !important;
+  transition-duration: 0s !important; transition-delay: 0s !important;
+}
+
+/* Cambio de vista: el contenido sale por opacidad (120 ms) y entra con 8 px de subida (220 ms). */
+::view-transition-old(root) { animation: var(--dur-salida-vista) var(--ease-entrada) both ui-vista-salir; }
+::view-transition-new(root) { animation: var(--dur-3) var(--ease-salida) both ui-vista-entrar; }
+@keyframes ui-vista-salir { to { opacity: 0; } }
+@keyframes ui-vista-entrar { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

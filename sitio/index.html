@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MR. PEZ | Segunda propuesta</title>
+<link rel="icon" href="prototipo/assets/marca/isotipo-favicon.png">
+<link rel="stylesheet" href="prototipo/vendor/montserrat@5.3.1/montserrat.css">
+<style>
+:root{--profundo:#06283d;--laguna:#0b7a8f;--agua:#d9f2f1;--coral:#ff6a3d;--secundario:#4d626c;
+ --titulos:'Montserrat Variable','Avenir Next','Segoe UI',system-ui,sans-serif;--texto:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;background:var(--profundo);color:#fff;font:16px/1.5 var(--texto)}
+main{width:min(760px,100%)}
+header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+header img{width:56px;height:56px}
+h1{font:700 clamp(1.6rem,4vw,2.3rem)/1.15 var(--titulos);margin:0}
+.antetitulo{margin:0 0 4px;color:var(--agua);font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.opcion{display:block;padding:24px;border-radius:16px;background:#fff;color:var(--profundo);text-decoration:none;border:2px solid transparent;transition:border-color .15s,transform .15s}
+a.opcion:hover,a.opcion:focus-visible{border-color:var(--coral);transform:translateY(-2px);outline:none}
+a.opcion h2{font:700 1.3rem/1.2 var(--titulos);margin:0 0 8px;color:var(--laguna)}
+a.opcion p{margin:0;color:var(--secundario)}
+.nota{margin-top:24px;color:var(--agua);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="prototipo/assets/marca/isotipo-favicon.png" alt="Isotipo de MR. PEZ">
+<div><p class="antetitulo">Segunda propuesta · diciembre de 2026</p><h1>MR. PEZ</h1></div>
+</header>
+<div class="opciones">
+<a class="opcion" href="presentacion/"><h2>Presentación</h2><p>Diapositivas con la propuesta. Pulsa P para la vista del presentador.</p></a>
+<a class="opcion" href="prototipo/#/entrar"><h2>Prototipo</h2><p>Aplicación navegable para la demostración en vivo.</p></a>
+</div>
+<p class="nota">Propuesta del equipo en revisión, no aprobada por el cliente. Todos los datos son ficticios y las conexiones son simuladas: ningún mensaje sale a clientes reales.</p>
+</main>
+</body>
+</html>

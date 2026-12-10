@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Antes: agua turbia</title>
+  <desc id="d">Acuario con el agua opaca y partículas en suspensión, antes del mantenimiento. Ilustración de demostración, no es una foto real.</desc>
+  <rect width="400" height="300" fill="#EAF6F7"/>
+  <rect x="0" y="252" width="400" height="48" fill="#DCE7E8"/>
+  <!-- mueble -->
+  <rect x="46" y="246" width="308" height="14" rx="3" fill="#8A6E52"/>
+  <rect x="58" y="260" width="12" height="30" fill="#8A6E52"/>
+  <rect x="330" y="260" width="12" height="30" fill="#8A6E52"/>
+  <!-- tapa -->
+  <rect x="52" y="44" width="296" height="12" rx="3" fill="#07535F"/>
+  <!-- vidrio -->
+  <rect x="56" y="56" width="288" height="190" fill="#F7FCFC" stroke="#07535F" stroke-width="4"/>
+  <!-- agua -->
+  <rect x="58" y="70" width="284" height="174" fill="#B7BE9E" opacity="0.85"/>
+  <line x1="58" y1="70" x2="342" y2="70" stroke="#0B7A8F" stroke-width="2" opacity=".55"/>
+  <circle cx="70" cy="80" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="107" cy="133" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="144" cy="186" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="181" cy="99" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="218" cy="152" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="255" cy="205" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="292" cy="118" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="329" cy="171" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="96" cy="84" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="133" cy="137" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="170" cy="190" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="207" cy="103" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="244" cy="156" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="281" cy="209" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="318" cy="122" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="85" cy="175" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="122" cy="88" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="159" cy="141" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="196" cy="194" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="233" cy="107" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="270" cy="160" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="307" cy="213" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="74" cy="126" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="111" cy="179" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="148" cy="92" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="185" cy="145" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="222" cy="198" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="259" cy="111" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="296" cy="164" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="333" cy="217" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="100" cy="130" r="1.5" fill="#7D8A6E" opacity=".55"/><circle cx="137" cy="183" r="2.3" fill="#7D8A6E" opacity=".55"/><circle cx="174" cy="96" r="3.1" fill="#7D8A6E" opacity=".55"/><circle cx="211" cy="149" r="1.5" fill="#7D8A6E" opacity=".55"/>
+  <!-- sustrato -->
+  <path d="M58 226 Q120 216 190 224 T342 220 V244 H58 Z" fill="#E9DCC4"/>
+  <path d="M58 236 Q140 230 220 236 T342 233 V244 H58 Z" fill="#D8C6A5"/>
+  <!-- roca -->
+  <path d="M232 228 q10 -26 34 -22 q20 4 22 24 z" fill="#9AA6A8"/>
+  <path d="M96 228 C90 200.0 102 179.0 96 158" stroke="#7C8B5C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104.4" cy="214.0" rx="8.8" ry="4" transform="rotate(-28 104.4 214.0)" fill="#7C8B5C"/>
+  <ellipse cx="87.6" cy="200.9" rx="8.8" ry="4" transform="rotate(28 87.6 200.9)" fill="#7C8B5C"/>
+  <ellipse cx="104.4" cy="187.8" rx="8.8" ry="4" transform="rotate(-28 104.4 187.8)" fill="#7C8B5C"/>
+  <ellipse cx="87.6" cy="174.6" rx="8.8" ry="4" transform="rotate(28 87.6 174.6)" fill="#7C8B5C"/>
+  <ellipse cx="104.4" cy="161.5" rx="8.8" ry="4" transform="rotate(-28 104.4 161.5)" fill="#7C8B5C"/>
+  <path d="M122 228 C116 207.2 128 191.6 122 176" stroke="#8E9A6A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="130.4" cy="217.6" rx="8.8" ry="4" transform="rotate(-28 130.4 217.6)" fill="#8E9A6A"/>
+  <ellipse cx="113.6" cy="204.6" rx="8.8" ry="4" transform="rotate(28 113.6 204.6)" fill="#8E9A6A"/>
+  <ellipse cx="130.4" cy="191.6" rx="8.8" ry="4" transform="rotate(-28 130.4 191.6)" fill="#8E9A6A"/>
+  <ellipse cx="113.6" cy="178.6" rx="8.8" ry="4" transform="rotate(28 113.6 178.6)" fill="#8E9A6A"/>
+  <path d="M304 228 C298 202.4 310 183.2 304 164" stroke="#7C8B5C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="312.4" cy="215.2" rx="8.8" ry="4" transform="rotate(-28 312.4 215.2)" fill="#7C8B5C"/>
+  <ellipse cx="295.6" cy="203.2" rx="8.8" ry="4" transform="rotate(28 295.6 203.2)" fill="#7C8B5C"/>
+  <ellipse cx="312.4" cy="191.2" rx="8.8" ry="4" transform="rotate(-28 312.4 191.2)" fill="#7C8B5C"/>
+  <ellipse cx="295.6" cy="179.2" rx="8.8" ry="4" transform="rotate(28 295.6 179.2)" fill="#7C8B5C"/>
+  <ellipse cx="312.4" cy="167.2" rx="8.8" ry="4" transform="rotate(-28 312.4 167.2)" fill="#7C8B5C"/>
+  <g transform="translate(180 140) scale(1 1)">
+    <path d="M-18 0 q14 -12 30 0 q-16 12 -30 0 z" fill="#E58A66"/>
+    <path d="M-18 0 l-10 -8 v16 z" fill="#E58A66"/>
+    <circle cx="5" cy="-2" r="1.8" fill="#1D2B30"/>
+  </g>
+  
+  <!-- rótulo -->
+  <rect x="8" y="270" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#C9D6D8"/>
+  <text x="56" y="285" font-family="system-ui, sans-serif" font-size="12" fill="#1D2B30" text-anchor="middle">Ilustración</text>
+</svg>
