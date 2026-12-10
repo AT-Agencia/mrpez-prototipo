@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>MR. PEZ</title>
+  <link rel="icon" href="assets/marca/isotipo-favicon.png">
+  <!-- Todo se sirve desde esta carpeta: ninguna dependencia se carga de internet. -->
+  <link rel="stylesheet" href="vendor/montserrat@5.3.1/montserrat.css">
+  <link rel="stylesheet" href="estilos/tokens.css">
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/componentes.css">
+  <link rel="stylesheet" href="estilos/marco.css">
+  <link rel="stylesheet" href="estilos/provisional.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "preact": "./vendor/preact@11.3.0/preact.mjs",
+      "preact/hooks": "./vendor/preact@11.3.0/hooks.mjs",
+      "htm": "./vendor/htm@3.1.1/htm.mjs",
+      "@preact/signals": "./vendor/signals@2.11.4/signals.mjs",
+      "@preact/signals-core": "./vendor/signals-core@1.14.5/signals-core.mjs"
+    }
+  }
+  </script>
+  <script type="module" src="app/arranque.js"></script>
+</head>
+<body>
+  <div id="app" aria-busy="true"></div>
+  <noscript>MR. PEZ necesita JavaScript activado para funcionar.</noscript>
+</body>
+</html>

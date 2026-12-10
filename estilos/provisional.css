@@ -1,0 +1,5 @@
+/*
+ * Estilos de lo provisional (prefijo `.prov-`). Dueño: coordinador (PV-00).
+ * Solo queda la vista «En construcción» (`app/en-construccion.js`); se retira cuando no quede ninguna.
+ */
+.prov-construccion { display: grid; gap: var(--s-4); max-width: 720px; }

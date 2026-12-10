@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Antes: algas en el vidrio</title>
+  <desc id="d">Acuario con manchas verdes de algas en el vidrio y filamentos sobre la decoración, antes del mantenimiento. Ilustración de demostración, no es una foto real.</desc>
+  <rect width="400" height="300" fill="#EAF6F7"/>
+  <rect x="0" y="252" width="400" height="48" fill="#DCE7E8"/>
+  <!-- mueble -->
+  <rect x="46" y="246" width="308" height="14" rx="3" fill="#8A6E52"/>
+  <rect x="58" y="260" width="12" height="30" fill="#8A6E52"/>
+  <rect x="330" y="260" width="12" height="30" fill="#8A6E52"/>
+  <!-- tapa -->
+  <rect x="52" y="44" width="296" height="12" rx="3" fill="#07535F"/>
+  <!-- vidrio -->
+  <rect x="56" y="56" width="288" height="190" fill="#F7FCFC" stroke="#07535F" stroke-width="4"/>
+  <!-- agua -->
+  <rect x="58" y="70" width="284" height="174" fill="#C9DDB8" opacity="0.8"/>
+  <line x1="58" y1="70" x2="342" y2="70" stroke="#0B7A8F" stroke-width="2" opacity=".55"/>
+  <path d="M60 70 q20 30 6 60 q-6 30 8 60" stroke="#4F7F3A" stroke-width="6" fill="none" opacity=".55"/><path d="M340 76 q-24 40 -6 80 q8 30 -4 64" stroke="#4F7F3A" stroke-width="7" fill="none" opacity=".5"/><ellipse cx="150" cy="96" rx="40" ry="14" fill="#6F9A4A" opacity=".35"/><ellipse cx="270" cy="120" rx="34" ry="18" fill="#6F9A4A" opacity=".35"/><ellipse cx="210" cy="178" rx="46" ry="12" fill="#6F9A4A" opacity=".3"/>
+  <!-- sustrato -->
+  <path d="M58 226 Q120 216 190 224 T342 220 V244 H58 Z" fill="#E9DCC4"/>
+  <path d="M58 236 Q140 230 220 236 T342 233 V244 H58 Z" fill="#D8C6A5"/>
+  <!-- roca -->
+  <path d="M232 228 q10 -26 34 -22 q20 4 22 24 z" fill="#9AA6A8"/>
+  <path d="M96 228 C90 196.8 102 173.4 96 150" stroke="#7C8B5C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104.4" cy="212.4" rx="8.8" ry="4" transform="rotate(-28 104.4 212.4)" fill="#7C8B5C"/>
+  <ellipse cx="87.6" cy="200.7" rx="8.8" ry="4" transform="rotate(28 87.6 200.7)" fill="#7C8B5C"/>
+  <ellipse cx="104.4" cy="189.0" rx="8.8" ry="4" transform="rotate(-28 104.4 189.0)" fill="#7C8B5C"/>
+  <ellipse cx="87.6" cy="177.3" rx="8.8" ry="4" transform="rotate(28 87.6 177.3)" fill="#7C8B5C"/>
+  <ellipse cx="104.4" cy="165.6" rx="8.8" ry="4" transform="rotate(-28 104.4 165.6)" fill="#7C8B5C"/>
+  <ellipse cx="87.6" cy="153.9" rx="8.8" ry="4" transform="rotate(28 87.6 153.9)" fill="#7C8B5C"/>
+  <path d="M304 228 C298 204.0 310 186.0 304 168" stroke="#8E9A6A" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="312.4" cy="216.0" rx="8.8" ry="4" transform="rotate(-28 312.4 216.0)" fill="#8E9A6A"/>
+  <ellipse cx="295.6" cy="201.0" rx="8.8" ry="4" transform="rotate(28 295.6 201.0)" fill="#8E9A6A"/>
+  <ellipse cx="312.4" cy="186.0" rx="8.8" ry="4" transform="rotate(-28 312.4 186.0)" fill="#8E9A6A"/>
+  <ellipse cx="295.6" cy="171.0" rx="8.8" ry="4" transform="rotate(28 295.6 171.0)" fill="#8E9A6A"/>
+  <path d="M150 226 q-4 -18 3 -34 q5 -14 -2 -28" stroke="#557F3C" stroke-width="2" fill="none" opacity=".8"/><path d="M165 226 q-4 -18 3 -34 q5 -14 -2 -28" stroke="#557F3C" stroke-width="2" fill="none" opacity=".8"/><path d="M178 226 q-4 -18 3 -34 q5 -14 -2 -28" stroke="#557F3C" stroke-width="2" fill="none" opacity=".8"/><path d="M250 226 q-4 -18 3 -34 q5 -14 -2 -28" stroke="#557F3C" stroke-width="2" fill="none" opacity=".8"/><path d="M262 226 q-4 -18 3 -34 q5 -14 -2 -28" stroke="#557F3C" stroke-width="2" fill="none" opacity=".8"/>
+  <g transform="translate(200 130) scale(-1 1)">
+    <path d="M-18 0 q14 -12 30 0 q-16 12 -30 0 z" fill="#E58A66"/>
+    <path d="M-18 0 l-10 -8 v16 z" fill="#E58A66"/>
+    <circle cx="5" cy="-2" r="1.8" fill="#1D2B30"/>
+  </g>
+  
+  <!-- rótulo -->
+  <rect x="8" y="270" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#C9D6D8"/>
+  <text x="56" y="285" font-family="system-ui, sans-serif" font-size="12" fill="#1D2B30" text-anchor="middle">Ilustración</text>
+</svg>
